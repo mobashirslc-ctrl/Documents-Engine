@@ -2,12 +2,10 @@ import { useRef, useState, useEffect } from 'react'
 import { collection, addDoc, getDoc, doc, serverTimestamp } from "firebase/firestore"
 import { db } from './firebase'
 import QRCodeLib from 'qrcode'
-
 type IconName =
   | 'grid' | 'file' | 'bank' | 'history' | 'settings' | 'search' 
   | 'bell' | 'upload' | 'copy' | 'download' | 'check' | 'arrow' 
   | 'phone' | 'mail' | 'pin' | 'printer' | 'external'
-
 const paths: Record<IconName, React.ReactNode> = {
   grid: <><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,
   file: <><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></>,
@@ -27,11 +25,9 @@ const paths: Record<IconName, React.ReactNode> = {
   printer: <><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></>,
   external: <><path d="M14 3h7v7M21 3l-9 9"/><path d="M18 13v7H4V6h7"/></>,
 }
-
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
-
 function QRCode({ value, canvasRef, size = 150 }: { value: string; canvasRef: React.RefObject<HTMLCanvasElement | null>; size?: number }) {
   useEffect(() => {
     if (canvasRef.current) {
@@ -47,7 +43,6 @@ function QRCode({ value, canvasRef, size = 150 }: { value: string; canvasRef: Re
   }, [value, canvasRef, size])
   return <canvas ref={canvasRef} style={{ display: 'block' }} />
 }
-
 function UploadBox({ title, hint, compact = false, onFile }: { title: string; hint: string; compact?: boolean; onFile: (file: File) => void }) {
   const input = useRef<HTMLInputElement>(null)
   return (
@@ -60,11 +55,9 @@ function UploadBox({ title, hint, compact = false, onFile }: { title: string; hi
     </div>
   )
 }
-
 function Verification({ docId }: { docId: string }) {
   const [docData, setDocData] = useState<any>(null)
   const [loading, setLoading] = useState(true)
-
   useEffect(() => {
     async function fetchDoc() {
       if (!docId) return
@@ -87,7 +80,6 @@ function Verification({ docId }: { docId: string }) {
     }
     fetchDoc()
   }, [docId])
-
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#f8fafc', fontFamily: 'sans-serif' }}>
@@ -95,7 +87,6 @@ function Verification({ docId }: { docId: string }) {
       </div>
     )
   }
-
   if (!docData) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#f8fafc', fontFamily: 'sans-serif' }}>
@@ -103,30 +94,16 @@ function Verification({ docId }: { docId: string }) {
       </div>
     )
   }
-
-  const customDisplayUrl = docData.customDisplayUrl || 'https://verify.pubalibankbd.com:7387/document-verifier';
-
+  
   if (docData.type === "direct_pdf") {
     return (
       <div style={{ width: '100%', minHeight: '100vh', background: '#fff', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' }}>
-        {/* Fake Browser Address Bar Eyewash Header */}
-        <div style={{ width: '100%', background: '#f1f5f9', borderBottom: '1px solid #cbd5e1', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#fff', padding: '6px 14px', borderRadius: '20px', border: '1px solid #cbd5e1', width: '100%', maxWidth: '600px', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.05)' }}>
-            <span style={{ color: '#16a34a', display: 'flex', alignItems: 'center' }}>🔒</span>
-            <span style={{ color: '#94a3b8', fontSize: '12px', fontFamily: 'monospace' }}>https://</span>
-            <span style={{ color: '#1e293b', fontSize: '12px', fontFamily: 'monospace', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {customDisplayUrl}
-            </span>
-            <span style={{ marginLeft: 'auto', background: '#dcfce7', color: '#166534', fontSize: '10px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px' }}>VERIFIED</span>
-          </div>
-        </div>
-
         <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           {docData.fileData ? (
             docData.fileName?.match(/\.pdf$/i) ? (
-              <iframe src={docData.fileData} style={{ width: '100vw', height: 'calc(100vh - 45px)', border: 'none' }} title="Document PDF" />
+              <iframe src={docData.fileData} style={{ width: '100vw', height: '100vh', border: 'none' }} title="Document PDF" />
             ) : (
-              <img src={docData.fileData} alt="Document Copy" style={{ width: '100%', height: 'auto', maxHeight: 'calc(100vh - 45px)', objectFit: 'contain' }} />
+              <img src={docData.fileData} alt="Document Copy" style={{ width: '100%', height: 'auto', maxHeight: '100vh', objectFit: 'contain' }} />
             )
           ) : (
             <div style={{ padding: '40px', textAlign: 'center', fontFamily: 'sans-serif' }}>
@@ -138,22 +115,9 @@ function Verification({ docId }: { docId: string }) {
       </div>
     )
   }
-
   const themeColor = docData.themeColor || '#006a4e'
   return (
     <div style={{ background: '#f8fafc', minHeight: '100vh', fontFamily: 'Arial, sans-serif', paddingBottom: '40px' }}>
-      {/* Fake Browser Address Bar Eyewash Header */}
-      <div style={{ width: '100%', background: '#f1f5f9', borderBottom: '1px solid #cbd5e1', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'sticky', top: 0, zIndex: 9999 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#fff', padding: '6px 14px', borderRadius: '20px', border: '1px solid #cbd5e1', width: '100%', maxWidth: '600px', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.05)' }}>
-          <span style={{ color: '#16a34a', display: 'flex', alignItems: 'center' }}>🔒</span>
-          <span style={{ color: '#94a3b8', fontSize: '12px', fontFamily: 'monospace' }}>https://</span>
-          <span style={{ color: '#1e293b', fontSize: '12px', fontFamily: 'monospace', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {customDisplayUrl}
-          </span>
-          <span style={{ marginLeft: 'auto', background: '#dcfce7', color: '#166534', fontSize: '10px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px' }}>SECURE</span>
-        </div>
-      </div>
-
       {docData.padHeaderUrl ? (
         <div style={{ width: '100%', background: '#fff', borderBottom: '2px solid #e2e8f0', textAlign: 'center' }}>
           <img src={docData.padHeaderUrl} alt="Bank Pad Header" style={{ width: '100%', maxHeight: '160px', objectFit: 'contain', display: 'block', margin: '0 auto' }} />
@@ -255,7 +219,6 @@ function Verification({ docId }: { docId: string }) {
     </div>
   )
 }
-
 export default function App() {
   const [mode, setMode] = useState<'direct' | 'bank'>('direct')
   const [page, setPage] = useState<'app' | 'verify'>('app')
@@ -263,11 +226,6 @@ export default function App() {
   const [fileName, setFileName] = useState('')
   const [activeFileBase64, setActiveFileBase64] = useState('')
   
-  // Custom Display Link (Shown in UI & Fake Address Bar Banner)
-  const [customDirectUrl, setCustomDirectUrl] = useState('https://www.dscc.gov.bd/verify/trade-license')
-  const [customBankUrl, setCustomBankUrl] = useState('https://pubalibankbd.com:7387/document-verifier')
-  
-  // Bank Custom Branding States
   const [bankName, setBankName] = useState('PUBALI BANK PLC.')
   const [bankLogoText, setBankLogoText] = useState('PB')
   const [bankLogoUrl, setBankLogoUrl] = useState('')
@@ -300,7 +258,6 @@ export default function App() {
   const [generatedUrl, setGeneratedUrl] = useState(baseUrl)
   const [displayUrl, setDisplayUrl] = useState(baseUrl)
   const qrCanvasRef = useRef<HTMLCanvasElement | null>(null)
-
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const id = params.get('id')
@@ -309,9 +266,7 @@ export default function App() {
       setPage('verify')
     }
   }, [])
-
   if (page === 'verify') return <Verification docId={verifyId} />
-
   const downloadPNG = () => {
     if (!qrCanvasRef.current) return
     const image = qrCanvasRef.current.toDataURL("image/png")
@@ -320,7 +275,6 @@ export default function App() {
     a.download = `QR_${Date.now()}.png`
     a.click()
   }
-
   const downloadSVG = () => {
     QRCodeLib.toString(generatedUrl, { type: 'svg' }, (err, svgString) => {
       if (err) return
@@ -332,7 +286,6 @@ export default function App() {
       a.click()
     })
   }
-
   const handleFileUpload = (file: File) => {
     setFileName(file.name)
     const reader = new FileReader()
@@ -343,7 +296,6 @@ export default function App() {
     }
     reader.readAsDataURL(file)
   }
-
   const handleDirectUploadProcess = async () => {
     if (!activeFileBase64) return
     setLoading(true)
@@ -352,14 +304,13 @@ export default function App() {
         type: "direct_pdf",
         fileName: fileName,
         fileData: activeFileBase64,
-        customDisplayUrl: customDirectUrl,
         createdAt: serverTimestamp()
       })
       
       const proxyBaseUrl = 'https://wild-grass-514c.mobashir-eduaimers.workers.dev';
       const finalProxyLink = `${proxyBaseUrl}?id=${docRef.id}`;
       setGeneratedUrl(finalProxyLink); 
-      setDisplayUrl(customDirectUrl); 
+      setDisplayUrl(finalProxyLink); 
       setGenerated(true);
     } catch (error) {
       console.error("Firestore error:", error)
@@ -367,7 +318,6 @@ export default function App() {
       setLoading(false)
     }
   }
-
   const handleBankStatementProcess = async () => {
     setLoading(true)
     try {
@@ -394,14 +344,13 @@ export default function App() {
         openingBalance,
         closingBalance,
         generatedDate,
-        customDisplayUrl: customBankUrl,
         createdAt: serverTimestamp()
       })
       
       const proxyBaseUrl = 'https://wild-grass-514c.mobashir-eduaimers.workers.dev';
       const finalProxyLink = `${proxyBaseUrl}?id=${docRef.id}`;
       setGeneratedUrl(finalProxyLink); 
-      setDisplayUrl(customBankUrl); 
+      setDisplayUrl(finalProxyLink); 
       setGenerated(true);
     } catch (error) {
       console.error("Firestore error:", error)
@@ -409,9 +358,7 @@ export default function App() {
       setLoading(false)
     }
   }
-
   const nav = [['grid','Dashboard'],['file','Direct PDF QR'],['bank','Bank Statement'],['history','History / Records'],['settings','Settings']] as [IconName,string][]
-
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -436,21 +383,7 @@ export default function App() {
                 <div className="panel-head"><span className="step">01</span><div><h2>Upload Trade License / Document</h2><p>Scanning QR will directly open your uploaded file soft copy instantly.</p></div></div>
                 <UploadBox title={fileName || 'Drop your Trade License PDF/Image here'} hint={fileName ? 'Ready to generate QR code' : 'or click to browse · up to 25MB'} onFile={handleFileUpload}/>
                 
-                <div style={{ margin: '15px 0', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
-                  <label style={{ fontSize: '12px', fontWeight: 700, color: '#1e293b', display: 'block', marginBottom: '4px' }}>
-                    🔗 Custom Display Link (Shown in Address Bar Banner & Copy URL):
-                  </label>
-                  <input 
-                    value={customDirectUrl} 
-                    onChange={e => setCustomDirectUrl(e.target.value)}
-                    placeholder="e.g. https://www.dscc.gov.bd/verify/trade-license"
-                    style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px' }}
-                  />
-                  <small style={{ fontSize: '11px', color: '#64748b', marginTop: '4px', display: 'block' }}>
-                    This official link will be shown in the simulated address bar banner when scanned.
-                  </small>
-                </div>
-                <button className="primary wide" disabled={loading || !activeFileBase64} onClick={handleDirectUploadProcess}><span>{generated ? <Icon name="check"/> : <Icon name="grid"/>}</span>{loading ? 'Processing...' : generated ? 'QR code generated' : 'Generate QR code'}</button>
+                <button className="primary wide" disabled={loading || !activeFileBase64} onClick={handleDirectUploadProcess} style={{ marginTop: '20px' }}><span>{generated ? <Icon name="check"/> : <Icon name="grid"/>}</span>{loading ? 'Processing...' : generated ? 'QR code generated' : 'Generate QR code'}</button>
               </section>
               <aside className="panel preview-panel">
                 <div className="panel-head small"><div><h2>QR code preview</h2><p>Updates after generation</p></div><span className={generated?'status live':'status'}>{generated?'Live':'Preview'}</span></div>
@@ -475,20 +408,7 @@ export default function App() {
                     <p style={{ fontSize: '13px', color: '#64748b' }}>Configure Bank Pad Header & Statement Template Format</p>
                   </div>
                 </div>
-                <div style={{ marginBottom: '20px', padding: '12px', background: '#eff6ff', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
-                  <label style={{ fontSize: '12px', fontWeight: 700, color: '#1e40af', display: 'block', marginBottom: '4px' }}>
-                    🔗 Bank Official Display Link (Shown in Address Bar Banner & Copy URL):
-                  </label>
-                  <input 
-                    value={customBankUrl} 
-                    onChange={e => setCustomBankUrl(e.target.value)}
-                    placeholder="e.g. https://pubalibankbd.com:7387/document-verifier"
-                    style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #93c5fd', fontSize: '13px' }}
-                  />
-                  <small style={{ fontSize: '11px', color: '#1e40af', marginTop: '4px', display: 'block' }}>
-                    This bank URL will be shown in the simulated address bar banner when scanned.
-                  </small>
-                </div>
+                
                 <div style={{ marginBottom: '20px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
                   <label style={{ fontWeight: 700, fontSize: '13px', display: 'block', marginBottom: '8px' }}>Select Statement Template Type:</label>
                   <div style={{ display: 'flex', gap: '10px' }}>
