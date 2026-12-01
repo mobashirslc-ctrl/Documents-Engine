@@ -611,7 +611,7 @@ function Verification({ docId }: { docId: string }) {
 }
 
 // আপনার নতুন কমন বেস URL (Vercel-এ প্রজেক্টের নাম বদলালে বা কাস্টম ডোমেইন কিনলে এখানে বসাবেন)
-const VERIFY_BASE_URL = 'https://myverification-bd.vercel.app'
+const VERIFY_BASE_URL = 'https://verification-bd.com'
 
 export default function App() {
   const [mode, setMode] = useState<'direct' | 'bank'>('direct')
