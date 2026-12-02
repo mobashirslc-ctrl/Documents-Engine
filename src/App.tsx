@@ -657,6 +657,14 @@ export default function App() {
       setPage('verify')
     }
   }, [])
+  useEffect(() => {
+    const cleanBankName = bankName?.trim()
+    if (page === 'verify' && cleanBankName) {
+      document.title = cleanBankName
+    } else {
+      document.title = '\u200B'
+    }
+  }, [page, bankName])
 
   if (page === 'verify') return <Verification docId={verifyId} />
 
