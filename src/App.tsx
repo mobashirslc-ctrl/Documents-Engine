@@ -214,6 +214,16 @@ function Verification({ docId }: { docId: string }) {
     fetchDoc()
   }, [docId])
 
+  useEffect(() => {
+    if (docData?.bankName?.trim()) {
+      document.title = docData.bankName.trim()
+    } else if (docData?.type === 'direct_pdf') {
+      document.title = docData.fileName?.trim() || '\u200B'
+    } else if (!loading) {
+      document.title = '\u200B'
+    }
+  }, [docData, loading])
+
   if (loading) {
     return (
       <div
